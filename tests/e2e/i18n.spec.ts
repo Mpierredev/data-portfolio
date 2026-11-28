@@ -31,13 +31,13 @@ test.describe("i18n routing and language switcher", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Portfólio de Dados");
     await expect(page.getByText("Exemplo fictício: análise de retenção de clientes")).toBeVisible();
 
-    await page.getByRole("link", { name: "EN" }).click();
+    await page.getByRole("link", { name: "EN", exact: true }).click();
     await expect(page).toHaveURL(/\/en$/);
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Data Portfolio");
     await expect(page.getByText("Fictitious example: customer retention analysis")).toBeVisible();
 
-    await page.getByRole("link", { name: "PT" }).click();
+    await page.getByRole("link", { name: "PT", exact: true }).click();
     await expect(page).toHaveURL(/\/pt$/);
     await expect(page.locator("html")).toHaveAttribute("lang", "pt");
   });
