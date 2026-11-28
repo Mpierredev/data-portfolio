@@ -3,6 +3,7 @@ import {
   ContentError,
   DEFAULT_LOCALE,
   LOCALES,
+  getProjectCoverPath,
   isAllowedEmbedTarget,
   isInteractiveIframeEmbed,
   isLocale,
@@ -122,5 +123,11 @@ describe("project sorting and ContentError", () => {
     expect(withField.message).toContain('campo "date"');
     expect(withoutField.field).toBeUndefined();
     expect(withoutField.message).not.toContain("campo");
+  });
+
+  it("builds static asset paths for project covers", () => {
+    expect(getProjectCoverPath({ slug: "vendas-2023", cover: "cover.webp" })).toBe(
+      "/project-assets/vendas-2023/cover.webp",
+    );
   });
 });

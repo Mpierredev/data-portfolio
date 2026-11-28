@@ -2,7 +2,12 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { loadAllProjects, loadProjectBySlug, parseMdxDocument } from "@/content-loader";
+import {
+  loadAllProjects,
+  loadProjectBySlug,
+  parseMdxDocument,
+  readProjectCoverAsset,
+} from "@/content-loader";
 import { ContentError } from "@/domain";
 
 const tempDirs: string[] = [];
@@ -193,5 +198,26 @@ describe("content-loader validation and error handling", () => {
     expect(projects[1]?.meta.kaggle).toBeUndefined();
     expect(projects[1]?.meta.embed).toBeUndefined();
     expect(projects[0]?.meta.github).toBe("https://github.com/Mpierredev/demo");
+  });
+
+  it("reads declared project cover assets and rejects unknown slugs or filenames", () => {
+    const webpAsset = readProjectCoverAsset("exemplo-ficticio", "cover.webp");
+    expect(webpAsset).not.toBeNull();
+    expect(webpAsset?.contentType).toBe("image/webp");
+    expect(webpAsset?.data.byteLength).toBeGreaterThan(0);
+
+    expect(readProjectCoverAsset("exemplo-ficticio", "other.webp")).toBeNull();
+    expect(readProjectCoverAsset("missing-slug", "cover.webp")).toBeNull();
+
+    const root = createTempProjectsRoot();
+    writeValidProject(root, "capa-png", { meta: { cover: "thumb.png" }, skipCover: true });
+    fs.writeFileSync(path.join(root, "capa-png", "thumb.png"), Buffer.from("PNGDATA"));
+    const pngAsset = readProjectCoverAsset("capa-png", "thumb.png", root);
+    expect(pngAsset?.contentType).toBe("image/png");
+
+    writeValidProject(root, "capa-bin", { meta: { cover: "thumb.bin" }, skipCover: true });
+    fs.writeFileSync(path.join(root, "capa-bin", "thumb.bin"), Buffer.from("RAW"));
+    const fallbackAsset = readProjectCoverAsset("capa-bin", "thumb.bin", root);
+    expect(fallbackAsset?.contentType).toBe("application/octet-stream");
   });
 });

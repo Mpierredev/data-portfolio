@@ -33,3 +33,7 @@ export function sortProjectsByDateDesc(projects: readonly Project[]): Project[] 
     return a.meta.slug.localeCompare(b.meta.slug);
   });
 }
+
+export function getProjectCoverPath(meta: Pick<ProjectMeta, "slug" | "cover">): string {
+  return `/project-assets/${meta.slug}/${meta.cover}`;
+}

@@ -166,10 +166,49 @@ export function loadAllProjects(projectsDir = DEFAULT_PROJECTS_DIR): Project[] {
   return sortProjectsByDateDesc(projects);
 }
 
+export interface ProjectAsset {
+  data: Buffer;
+  contentType: string;
+}
+
+const MIME_BY_EXTENSION: Record<string, string> = {
+  ".webp": "image/webp",
+  ".avif": "image/avif",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+};
+
+function getAssetContentType(filename: string): string {
+  const extension = path.extname(filename).toLowerCase();
+  return MIME_BY_EXTENSION[extension] ?? "application/octet-stream";
+}
+
 export function loadProjectBySlug(
   slug: string,
   projectsDir = DEFAULT_PROJECTS_DIR,
 ): Project | null {
   const projects = loadAllProjects(projectsDir);
   return projects.find((project) => project.meta.slug === slug) ?? null;
+}
+
+export function readProjectCoverAsset(
+  slug: string,
+  filename: string,
+  projectsDir = DEFAULT_PROJECTS_DIR,
+): ProjectAsset | null {
+  const project = loadProjectBySlug(slug, projectsDir);
+  if (!project || project.meta.cover !== filename) {
+    return null;
+  }
+
+  const coverPath = path.join(
+    /*turbopackIgnore: true*/ projectsDir,
+    project.meta.slug,
+    project.meta.cover,
+  );
+  return {
+    data: fs.readFileSync(/*turbopackIgnore: true*/ coverPath),
+    contentType: getAssetContentType(filename),
+  };
 }

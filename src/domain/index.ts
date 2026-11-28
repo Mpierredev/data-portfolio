@@ -9,6 +9,7 @@ export {
 } from "./embed";
 export { DEFAULT_LOCALE, LOCALES, isLocale, type Locale } from "./locale";
 export {
+  getProjectCoverPath,
   sortProjectsByDateDesc,
   type Project,
   type ProjectMeta,
