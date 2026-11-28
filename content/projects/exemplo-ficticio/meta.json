@@ -1,0 +1,12 @@
+{
+  "slug": "exemplo-ficticio",
+  "date": "2026-11-01",
+  "tags": ["exemplo", "dados"],
+  "stack": ["Python", "SQL", "Tableau"],
+  "cover": "cover.webp",
+  "embed": {
+    "kind": "link",
+    "url": "https://example.com/exemplo-ficticio"
+  },
+  "isExample": true
+}
