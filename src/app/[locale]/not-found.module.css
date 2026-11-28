@@ -1,0 +1,36 @@
+.main {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--space-12) var(--space-4);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: var(--prose-max);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-h1);
+  line-height: 1.15;
+}
+
+.message {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-block-size: 2.5rem;
+  padding: var(--space-2) var(--space-4);
+  background-color: var(--color-accent);
+  border-radius: var(--radius-sm);
+  color: var(--color-accent-contrast);
+  font-weight: 600;
+  text-decoration: none;
+}
