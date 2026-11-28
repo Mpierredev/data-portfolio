@@ -133,7 +133,7 @@ function loadProjectFromDir(projectDir: string, dirName: string): Project {
 }
 
 export function loadAllProjects(projectsDir = DEFAULT_PROJECTS_DIR): Project[] {
-  if (!fs.existsSync(projectsDir)) {
+  if (!fs.existsSync(/*turbopackIgnore: true*/ projectsDir)) {
     throw new ContentError({
       code: "MISSING_FILE",
       filePath: projectsDir,
@@ -141,7 +141,7 @@ export function loadAllProjects(projectsDir = DEFAULT_PROJECTS_DIR): Project[] {
     });
   }
 
-  const entries = fs.readdirSync(projectsDir, { withFileTypes: true });
+  const entries = fs.readdirSync(/*turbopackIgnore: true*/ projectsDir, { withFileTypes: true });
   const seenSlugs = new Set<string>();
   const projects: Project[] = [];
 
@@ -149,7 +149,7 @@ export function loadAllProjects(projectsDir = DEFAULT_PROJECTS_DIR): Project[] {
     if (!entry.isDirectory() || entry.name.startsWith(".")) {
       continue;
     }
-    const projectDir = path.join(projectsDir, entry.name);
+    const projectDir = path.join(/*turbopackIgnore: true*/ projectsDir, entry.name);
     const project = loadProjectFromDir(projectDir, entry.name);
     if (seenSlugs.has(project.meta.slug)) {
       throw new ContentError({
