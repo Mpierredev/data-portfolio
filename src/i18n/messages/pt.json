@@ -1,0 +1,20 @@
+{
+  "Metadata": {
+    "title": "Portfólio de Dados — Márcio Monteiro",
+    "description": "Estudos de caso em ciência e engenharia de dados com visualizações sob demanda."
+  },
+  "LanguageSwitcher": {
+    "label": "Selecionar idioma",
+    "locales": {
+      "pt": "PT",
+      "en": "EN"
+    }
+  },
+  "HomePage": {
+    "title": "Portfólio de Dados",
+    "subtitle": "Estudos de caso em análise, engenharia e visualização de dados.",
+    "projectsHeading": "Projetos",
+    "exampleBadge": "Exemplo fictício",
+    "emptyState": "Nenhum projeto disponível no momento."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "Metadata": {
+    "title": "Data Portfolio — Márcio Monteiro",
+    "description": "Data science and analytics case studies with on-demand interactive embeds."
+  },
+  "LanguageSwitcher": {
+    "label": "Select language",
+    "locales": {
+      "pt": "PT",
+      "en": "EN"
+    }
+  },
+  "HomePage": {
+    "title": "Data Portfolio",
+    "subtitle": "Case studies in data analytics, engineering, and visualization.",
+    "projectsHeading": "Projects",
+    "exampleBadge": "Fictitious example",
+    "emptyState": "No projects available yet."
+  }
+}
