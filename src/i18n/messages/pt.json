@@ -1,10 +1,22 @@
 {
   "Metadata": {
-    "title": "Portfólio de Dados — Márcio Monteiro",
-    "description": "Estudos de caso em ciência e engenharia de dados com visualizações sob demanda."
+    "siteName": "Márcio Monteiro",
+    "title": "Portfólio de Dados | Márcio Monteiro",
+    "description": "Estudos de caso em análise, engenharia e visualização de dados com embeds sob demanda."
+  },
+  "Navigation": {
+    "skipToContent": "Ir para o conteúdo principal",
+    "primaryLabel": "Principal",
+    "projects": "Projetos",
+    "about": "Sobre"
+  },
+  "Footer": {
+    "role": "Análise e Engenharia de Dados",
+    "githubLabel": "GitHub",
+    "rights": "Márcio Monteiro"
   },
   "LanguageSwitcher": {
-    "label": "Selecionar idioma",
+    "label": "Idioma",
     "locales": {
       "pt": "PT",
       "en": "EN"
@@ -12,9 +24,39 @@
   },
   "HomePage": {
     "title": "Portfólio de Dados",
-    "subtitle": "Estudos de caso em análise, engenharia e visualização de dados.",
-    "projectsHeading": "Projetos",
+    "subtitle": "Estudos de caso com contexto de negócio, dados públicos, decisões técnicas e visualizações interativas.",
+    "projectsHeading": "Estudos de caso",
     "exampleBadge": "Exemplo fictício",
+    "coverAlt": "Capa ilustrativa do projeto {title}",
+    "stackLabel": "Tecnologias",
+    "tagsLabel": "Temas",
     "emptyState": "Nenhum projeto disponível no momento."
+  },
+  "ProjectPage": {
+    "backToProjects": "Voltar aos projetos",
+    "summaryHeading": "Resumo em 60 segundos",
+    "stackLabel": "Tecnologias",
+    "tagsLabel": "Temas",
+    "linksHeading": "Links do projeto",
+    "githubLink": "Repositório no GitHub",
+    "kaggleLink": "Notebook no Kaggle",
+    "externalDemoLink": "Abrir visualização externa",
+    "exampleNotice": "Projeto fictício de exemplo utilizado para validar o formato de estudo de caso; será removido antes da publicação oficial.",
+    "coverAlt": "Capa do estudo de caso {title}",
+    "embedPlaceholderNote": "A visualização interativa sob demanda será integrada nesta área nas próximas etapas."
+  },
+  "AboutPage": {
+    "title": "Sobre",
+    "description": "Trajetória, foco técnico e contato profissional de Márcio Monteiro.",
+    "intro": "Profissional focado em análise de dados, modelagem e construção de painéis para apoio à decisão.",
+    "preparationNote": "A biografia completa, a lista detalhada de habilidades e os currículos em PDF (PT/EN) serão publicados na Etapa 5.",
+    "backHome": "Ver estudos de caso"
+  },
+  "NotFound": {
+    "title": "Página não encontrada",
+    "description": "O endereço acessado não existe neste portfólio.",
+    "heading": "Página não encontrada",
+    "message": "O endereço solicitado não existe ou foi movido.",
+    "backHome": "Voltar para a página inicial"
   }
 }

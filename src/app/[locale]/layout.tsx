@@ -3,9 +3,13 @@ import type { ReactNode } from "react";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
 import { LOCALES } from "@/domain";
+import { SITE_URL, buildAlternates } from "@/i18n/metadata";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
+import styles from "./layout.module.css";
 
 interface LocaleLayoutProps {
   children: ReactNode;
@@ -27,8 +31,10 @@ export async function generateMetadata({
   }
   const t = await getTranslations({ locale, namespace: "Metadata" });
   return {
+    metadataBase: new URL(SITE_URL),
     title: t("title"),
     description: t("description"),
+    alternates: buildAlternates(locale),
   };
 }
 
@@ -43,7 +49,13 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   return (
     <html lang={locale}>
       <body>
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          <div className={styles.shell}>
+            <SiteHeader />
+            <div className={styles.content}>{children}</div>
+            <SiteFooter />
+          </div>
+        </NextIntlClientProvider>
       </body>
     </html>
   );

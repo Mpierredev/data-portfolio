@@ -1,10 +1,22 @@
 {
   "Metadata": {
-    "title": "Data Portfolio — Márcio Monteiro",
-    "description": "Data science and analytics case studies with on-demand interactive embeds."
+    "siteName": "Márcio Monteiro",
+    "title": "Data Portfolio | Márcio Monteiro",
+    "description": "Data analytics, engineering, and visualization case studies with on-demand interactive embeds."
+  },
+  "Navigation": {
+    "skipToContent": "Skip to main content",
+    "primaryLabel": "Primary",
+    "projects": "Projects",
+    "about": "About"
+  },
+  "Footer": {
+    "role": "Data Analytics & Engineering",
+    "githubLabel": "GitHub",
+    "rights": "Márcio Monteiro"
   },
   "LanguageSwitcher": {
-    "label": "Select language",
+    "label": "Language",
     "locales": {
       "pt": "PT",
       "en": "EN"
@@ -12,9 +24,39 @@
   },
   "HomePage": {
     "title": "Data Portfolio",
-    "subtitle": "Case studies in data analytics, engineering, and visualization.",
-    "projectsHeading": "Projects",
+    "subtitle": "Case studies covering business questions, public datasets, technical decisions, and interactive dashboards.",
+    "projectsHeading": "Case studies",
     "exampleBadge": "Fictitious example",
+    "coverAlt": "Cover illustration for {title}",
+    "stackLabel": "Stack",
+    "tagsLabel": "Topics",
     "emptyState": "No projects available yet."
+  },
+  "ProjectPage": {
+    "backToProjects": "Back to projects",
+    "summaryHeading": "60-second summary",
+    "stackLabel": "Stack",
+    "tagsLabel": "Topics",
+    "linksHeading": "Project links",
+    "githubLink": "GitHub repository",
+    "kaggleLink": "Kaggle notebook",
+    "externalDemoLink": "Open external visualization",
+    "exampleNotice": "Fictitious example project used to validate the case-study layout; it will be removed before the official release.",
+    "coverAlt": "Cover image for {title}",
+    "embedPlaceholderNote": "On-demand interactive embed controls will be integrated here in the upcoming stages."
+  },
+  "AboutPage": {
+    "title": "About",
+    "description": "Background, technical focus, and links for Márcio Monteiro.",
+    "intro": "Data practitioner focused on analytics, data modeling, and decision-oriented dashboards.",
+    "preparationNote": "Full biography, detailed skills, and downloadable PDF resumes (PT/EN) will be published in Stage 5.",
+    "backHome": "Browse case studies"
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "description": "The requested page does not exist in this portfolio.",
+    "heading": "Page not found",
+    "message": "The requested address does not exist or has been moved.",
+    "backHome": "Back to home page"
   }
 }

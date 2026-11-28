@@ -1,23 +1,34 @@
 :root {
-  --color-bg: #f8f7f4;
+  --color-bg: #f7f5f0;
   --color-surface: #ffffff;
-  --color-text: #1a1a19;
-  --color-muted: #5c5b57;
-  --color-border: #e2dfd7;
-  --color-accent: #1d4ed8;
+  --color-surface-subtle: #efeae0;
+  --color-text: #171716;
+  --color-muted: #54534e;
+  --color-border: #dedad0;
+  --color-accent: #0f4c5c;
   --color-accent-contrast: #ffffff;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
   --space-4: 1rem;
+  --space-5: 1.25rem;
   --space-6: 1.5rem;
   --space-8: 2rem;
+  --space-12: 3rem;
 
   --radius-sm: 0.25rem;
   --radius-md: 0.5rem;
 
+  --container-max: 64rem;
+  --prose-max: 46rem;
+
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --font-size-h1: clamp(1.75rem, 1.35rem + 1.8vw, 2.5rem);
+  --font-size-h2: clamp(1.25rem, 1.1rem + 0.7vw, 1.55rem);
+  --font-size-h3: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
 }
 
 *,
@@ -30,13 +41,43 @@ html,
 body {
   margin: 0;
   padding: 0;
+  min-height: 100dvh;
   background-color: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-sans);
   line-height: 1.6;
 }
 
-:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
+a {
+  color: inherit;
+}
+
+:where(a:any-link, button, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  background-color: var(--color-accent);
+  color: var(--color-accent-contrast);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  text-decoration: none;
 }
