@@ -17,3 +17,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - Carregador de conteúdo (`src/content-loader`) com validação Zod, parser de frontmatter e checagem de cobertura mínima de 80% no Vitest.
 - Internacionalização com `next-intl` nas rotas estáticas `/pt` e `/en`, redirecionamento da raiz em `src/proxy.ts`, seletor de idioma e projeto fictício de exemplo.
 - Documentação de arquitetura em `docs/arquitetura.md` e atualização do `README.md`.
+- Layout completo com tokens em CSS Custom Properties, cabeçalho acessível com skip link, rodapé e ícone do site.
+- Cards responsivos na home (`ProjectCard`), rota estática de capas (`/project-assets/[slug]/[filename]`), página de estudo de caso em MDX (`next-mdx-remote/rsc` com `remark-gfm`), links externos condicionais e página Sobre inicial.
+- Metadados de SEO (`canonical`, `hreflang` e Open Graph) por rota/idioma e página 404 localizada (`/pt/*` e `/en/*`).
+- Cobertura E2E ampliada para navegação sem erros no console, renderização MDX, SEO, 404 localizada e layout em 360 px.

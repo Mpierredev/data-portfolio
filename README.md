@@ -33,6 +33,13 @@ Antes de rodar `npm run test:e2e` pela primeira vez, instale o navegador Chromiu
 npx playwright install chromium
 ```
 
+## Rotas principais
+
+- `/pt` e `/en`: página inicial com os cards de estudos de caso ordenados por data.
+- `/pt/projects/<slug>` e `/en/projects/<slug>`: página do estudo de caso com resumo de 60 segundos, links externos e conteúdo MDX renderizado no servidor.
+- `/pt/about` e `/en/about`: página Sobre (conteúdo final e currículos em PDF na Etapa 5).
+- `/project-assets/<slug>/<arquivo>`: arquivos estáticos de capa servidos a partir de `content/projects/<slug>/`.
+
 ## Modelo de conteúdo
 
 Cada estudo de caso vive em `content/projects/<slug>/` com quatro arquivos obrigatórios:
@@ -50,9 +57,10 @@ content/projects/     Estudos de caso e metadados por projeto
 public/               Arquivos estáticos, currículos e imagens Open Graph
 src/domain/           Tipos e regras puras de negócio
 src/content-loader/   Leitura e validação de conteúdo com Zod
-src/i18n/             Roteamento, navegação e mensagens PT/EN (next-intl)
-src/components/       Componentes de interface (CSS Modules)
-src/app/[locale]/     Rotas localizadas (/pt e /en) no App Router
+src/i18n/             Roteamento, metadados SEO/hreflang e mensagens PT/EN (next-intl)
+src/components/       Componentes de interface (CSS Modules e MDX server-side)
+src/app/[locale]/     Rotas localizadas (/pt e /en), Sobre e 404 no App Router
+src/app/project-assets/  Rota estática para servir capas de content/projects/
 src/proxy.ts          Redirecionamento da raiz e prefixo de idioma
 tests/                Testes unitários (Vitest) e E2E (Playwright)
 docs/                 Documentação técnica pública
