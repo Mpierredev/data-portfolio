@@ -8,7 +8,10 @@ import {
   isInteractiveIframeEmbed,
   isLocale,
   requiresHibernationNotice,
+  resolveEmbedIframeSrc,
+  resolveEmbedOpenUrl,
   sortProjectsByDateDesc,
+  transitionEmbedStatus,
   type Project,
 } from "@/domain";
 
@@ -87,6 +90,50 @@ describe("embed domain rules", () => {
     );
     expect(isInteractiveIframeEmbed({ kind: "link", url: "https://example.com" })).toBe(false);
     expect(isInteractiveIframeEmbed({ kind: "html", path: "/embeds/a.html" })).toBe(true);
+  });
+
+  it("normalizes Tableau URLs (removing :9443) and resolves iframe/open URLs", () => {
+    const tableauShare =
+      "https://public.tableau.com:9443/views/PerformancedeVendasnoVarejo2023/PerformancedeVendasnoVarejo2023?:language=pt-BR&:origin=viz_share_link";
+    expect(resolveEmbedIframeSrc({ kind: "tableau", url: tableauShare })).toBe(
+      "https://public.tableau.com/views/PerformancedeVendasnoVarejo2023/PerformancedeVendasnoVarejo2023?:showVizHome=no&:embed=true",
+    );
+    expect(resolveEmbedOpenUrl({ kind: "tableau", url: tableauShare })).toBe(
+      "https://public.tableau.com/views/PerformancedeVendasnoVarejo2023/PerformancedeVendasnoVarejo2023",
+    );
+
+    expect(resolveEmbedIframeSrc({ kind: "html", path: "/embeds/demo.html" })).toBe(
+      "/embeds/demo.html",
+    );
+    expect(resolveEmbedOpenUrl({ kind: "html", path: "/embeds/demo.html" })).toBe(
+      "/embeds/demo.html",
+    );
+    expect(resolveEmbedIframeSrc({ kind: "streamlit", url: "https://app.streamlit.app/" })).toBe(
+      "https://app.streamlit.app/?embed=true",
+    );
+    expect(resolveEmbedOpenUrl({ kind: "streamlit", url: "https://app.streamlit.app/" })).toBe(
+      "https://app.streamlit.app/",
+    );
+    expect(resolveEmbedIframeSrc({ kind: "link", url: "https://example.com/demo" })).toBeNull();
+    expect(resolveEmbedOpenUrl({ kind: "link", url: "https://example.com/demo" })).toBe(
+      "https://example.com/demo",
+    );
+    expect(
+      resolveEmbedIframeSrc({ kind: "tableau", url: "https://evil.example.com/views/x" }),
+    ).toBeNull();
+    expect(resolveEmbedOpenUrl({ kind: "html", path: "../secret.html" })).toBeNull();
+  });
+
+  it("transitions embed loading state machine deterministically", () => {
+    expect(transitionEmbedStatus("idle", "LOAD_SUCCESS")).toBe("idle");
+    expect(transitionEmbedStatus("idle", "INTERACT")).toBe("loading");
+    expect(transitionEmbedStatus("loading", "INTERACT")).toBe("loading");
+    expect(transitionEmbedStatus("loading", "LOAD_SUCCESS")).toBe("ready");
+    expect(transitionEmbedStatus("loading", "LOAD_ERROR")).toBe("error");
+    expect(transitionEmbedStatus("loading", "TIMEOUT")).toBe("error");
+    expect(transitionEmbedStatus("error", "LOAD_SUCCESS")).toBe("error");
+    expect(transitionEmbedStatus("error", "RETRY")).toBe("loading");
+    expect(transitionEmbedStatus("ready", "TIMEOUT")).toBe("ready");
   });
 });
 
