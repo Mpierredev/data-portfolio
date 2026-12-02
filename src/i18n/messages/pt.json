@@ -45,6 +45,17 @@
     "coverAlt": "Capa do estudo de caso {title}",
     "embedPlaceholderNote": "A visualização interativa sob demanda será integrada nesta área nas próximas etapas."
   },
+  "EmbedFrame": {
+    "interactButton": "Interagir",
+    "interactAriaLabel": "Interagir com a visualização de {title}",
+    "openNewTab": "Abrir em nova aba",
+    "mobileNotice": "Visualização interativa: melhor experiência no computador.",
+    "loadingStatus": "Carregando visualização interativa...",
+    "errorMessage": "Não foi possível carregar a visualização incorporada. Você pode tentar novamente ou abrir em nova aba.",
+    "retryButton": "Tentar novamente",
+    "iframeTitle": "Visualização interativa: {title}",
+    "externalOnlyNotice": "Visualização disponível em página externa."
+  },
   "AboutPage": {
     "title": "Sobre",
     "description": "Trajetória, foco técnico e contato profissional de Márcio Monteiro.",

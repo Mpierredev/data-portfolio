@@ -45,6 +45,17 @@
     "coverAlt": "Cover image for {title}",
     "embedPlaceholderNote": "On-demand interactive embed controls will be integrated here in the upcoming stages."
   },
+  "EmbedFrame": {
+    "interactButton": "Interact",
+    "interactAriaLabel": "Interact with {title} visualization",
+    "openNewTab": "Open in new tab",
+    "mobileNotice": "Interactive visualization: best viewed on desktop.",
+    "loadingStatus": "Loading interactive visualization...",
+    "errorMessage": "Could not load the embedded visualization. You can try again or open it in a new tab.",
+    "retryButton": "Try again",
+    "iframeTitle": "Interactive visualization: {title}",
+    "externalOnlyNotice": "Visualization available on an external page."
+  },
   "AboutPage": {
     "title": "About",
     "description": "Background, technical focus, and links for Márcio Monteiro.",
