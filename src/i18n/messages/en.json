@@ -40,10 +40,8 @@
     "linksHeading": "Project links",
     "githubLink": "GitHub repository",
     "kaggleLink": "Kaggle notebook",
-    "externalDemoLink": "Open external visualization",
     "exampleNotice": "Fictitious example project used to validate the case-study layout; it will be removed before the official release.",
-    "coverAlt": "Cover image for {title}",
-    "embedPlaceholderNote": "On-demand interactive embed controls will be integrated here in the upcoming stages."
+    "coverAlt": "Cover image for {title}"
   },
   "EmbedFrame": {
     "interactButton": "Interact",

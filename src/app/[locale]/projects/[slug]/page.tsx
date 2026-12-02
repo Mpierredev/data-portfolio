@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { EmbedFrame } from "@/components/EmbedFrame";
 import { MdxContent } from "@/components/MdxContent";
 import { ProjectLinks } from "@/components/ProjectLinks";
 import { loadAllProjects, loadProjectBySlug } from "@/content-loader";
@@ -70,6 +71,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const t = await getTranslations({ locale, namespace: "ProjectPage" });
   const format = await getFormatter({ locale });
   const text = project.texts[locale];
+  const coverSrc = getProjectCoverPath(project.meta);
+  const coverAlt = t("coverAlt", { title: text.title });
   const formattedDate = format.dateTime(new Date(`${project.meta.date}T00:00:00Z`), {
     year: "numeric",
     month: "long",
@@ -80,67 +83,73 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   return (
     <main className={styles.main}>
       <article className={styles.article}>
-        <Link href="/" className={styles.backLink}>
-          {t("backToProjects")}
-        </Link>
+        <div className={styles.proseColumn}>
+          <Link href="/" className={styles.backLink}>
+            {t("backToProjects")}
+          </Link>
 
-        <header className={styles.header}>
-          <time dateTime={project.meta.date} className={styles.date}>
-            {formattedDate}
-          </time>
-          {project.meta.isExample ? (
-            <p className={styles.exampleNotice}>{t("exampleNotice")}</p>
-          ) : null}
-          <h1 id="main-content" tabIndex={-1} className={styles.title}>
-            {text.title}
-          </h1>
-          <div className={styles.taxonomy}>
-            {project.meta.stack.length > 0 ? (
-              <ul role="list" aria-label={t("stackLabel")} className={styles.chipList}>
-                {project.meta.stack.map((item) => (
-                  <li key={item} className={styles.stackChip}>
-                    {item}
+          <header className={styles.header}>
+            <time dateTime={project.meta.date} className={styles.date}>
+              {formattedDate}
+            </time>
+            {project.meta.isExample ? (
+              <p className={styles.exampleNotice}>{t("exampleNotice")}</p>
+            ) : null}
+            <h1 id="main-content" tabIndex={-1} className={styles.title}>
+              {text.title}
+            </h1>
+            <div className={styles.taxonomy}>
+              {project.meta.stack.length > 0 ? (
+                <ul role="list" aria-label={t("stackLabel")} className={styles.chipList}>
+                  {project.meta.stack.map((item) => (
+                    <li key={item} className={styles.stackChip}>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              <ul role="list" aria-label={t("tagsLabel")} className={styles.chipList}>
+                {project.meta.tags.map((tag) => (
+                  <li key={tag} className={styles.tagChip}>
+                    #{tag}
                   </li>
                 ))}
               </ul>
-            ) : null}
-            <ul role="list" aria-label={t("tagsLabel")} className={styles.chipList}>
-              {project.meta.tags.map((tag) => (
-                <li key={tag} className={styles.tagChip}>
-                  #{tag}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </header>
+            </div>
+          </header>
 
-        <section className={styles.summaryBox}>
-          <h2 className={styles.summaryHeading}>{t("summaryHeading")}</h2>
-          <p className={styles.summaryText}>{text.summary60}</p>
-        </section>
+          <section className={styles.summaryBox}>
+            <h2 className={styles.summaryHeading}>{t("summaryHeading")}</h2>
+            <p className={styles.summaryText}>{text.summary60}</p>
+          </section>
+        </div>
 
-        <Image
-          unoptimized
-          src={getProjectCoverPath(project.meta)}
-          alt={t("coverAlt", { title: text.title })}
-          width={800}
-          height={450}
-          fetchPriority="high"
-          loading="eager"
-          className={styles.cover}
-        />
+        <div className={styles.mediaColumn}>
+          {project.meta.embed ? (
+            <EmbedFrame
+              embed={project.meta.embed}
+              title={text.title}
+              coverSrc={coverSrc}
+              coverAlt={coverAlt}
+            />
+          ) : (
+            <Image
+              unoptimized
+              src={coverSrc}
+              alt={coverAlt}
+              width={800}
+              height={450}
+              fetchPriority="high"
+              loading="eager"
+              className={styles.cover}
+            />
+          )}
+        </div>
 
-        <ProjectLinks
-          github={project.meta.github}
-          kaggle={project.meta.kaggle}
-          embed={project.meta.embed}
-        />
-
-        {project.meta.embed ? (
-          <p className={styles.embedNote}>{t("embedPlaceholderNote")}</p>
-        ) : null}
-
-        <MdxContent source={text.body} />
+        <div className={styles.proseColumn}>
+          <ProjectLinks github={project.meta.github} kaggle={project.meta.kaggle} />
+          <MdxContent source={text.body} />
+        </div>
       </article>
     </main>
   );

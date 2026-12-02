@@ -5,8 +5,8 @@
   "stack": ["Python", "SQL", "Tableau"],
   "cover": "cover.webp",
   "embed": {
-    "kind": "link",
-    "url": "https://example.com/exemplo-ficticio"
+    "kind": "html",
+    "path": "/embeds/exemplo-ficticio.html"
   },
   "isExample": true
 }

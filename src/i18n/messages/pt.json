@@ -40,10 +40,8 @@
     "linksHeading": "Links do projeto",
     "githubLink": "Repositório no GitHub",
     "kaggleLink": "Notebook no Kaggle",
-    "externalDemoLink": "Abrir visualização externa",
     "exampleNotice": "Projeto fictício de exemplo utilizado para validar o formato de estudo de caso; será removido antes da publicação oficial.",
-    "coverAlt": "Capa do estudo de caso {title}",
-    "embedPlaceholderNote": "A visualização interativa sob demanda será integrada nesta área nas próximas etapas."
+    "coverAlt": "Capa do estudo de caso {title}"
   },
   "EmbedFrame": {
     "interactButton": "Interagir",

@@ -1,25 +1,15 @@
 import { useTranslations } from "next-intl";
-import type { Embed } from "@/domain";
 import styles from "./ProjectLinks.module.css";
 
 interface ProjectLinksProps {
   github?: string;
   kaggle?: string;
-  embed?: Embed;
 }
 
-function getExternalEmbedUrl(embed?: Embed): string | undefined {
-  if (!embed || embed.kind === "html") {
-    return undefined;
-  }
-  return embed.url;
-}
-
-export function ProjectLinks({ github, kaggle, embed }: ProjectLinksProps) {
+export function ProjectLinks({ github, kaggle }: ProjectLinksProps) {
   const t = useTranslations("ProjectPage");
-  const externalEmbedUrl = getExternalEmbedUrl(embed);
 
-  if (!github && !kaggle && !externalEmbedUrl) {
+  if (!github && !kaggle) {
     return null;
   }
 
@@ -38,18 +28,6 @@ export function ProjectLinks({ github, kaggle, embed }: ProjectLinksProps) {
           <li>
             <a href={kaggle} target="_blank" rel="noopener noreferrer" className={styles.link}>
               {t("kaggleLink")}
-            </a>
-          </li>
-        ) : null}
-        {externalEmbedUrl ? (
-          <li>
-            <a
-              href={externalEmbedUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.link}
-            >
-              {t("externalDemoLink")}
             </a>
           </li>
         ) : null}
