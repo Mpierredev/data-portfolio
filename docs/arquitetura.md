@@ -1,6 +1,6 @@
 # Arquitetura do Projeto
 
-Este documento descreve a organização de camadas, as regras de dependência, o carregamento de conteúdo, a renderização MDX e o roteamento bilíngue do portfólio.
+Este documento descreve a organização de camadas, as regras de dependência, o carregamento de conteúdo, a renderização MDX, os embeds sob demanda e o roteamento bilíngue do portfólio.
 
 ## Camadas e dependências
 
@@ -16,13 +16,19 @@ A dependência entre camadas é estritamente unidirecional:
 | UI       | `src/components`     | `src/domain`, `src/i18n`, `next/*`, MDX server-side | `src/content-loader`, `node:fs`             |
 | Rotas    | `src/app`            | Todas as camadas acima                              | —                                           |
 
-## Fluxo de dados
+## Fluxo de dados e embeds sob demanda
 
 1. Cada estudo de caso fica em `content/projects/<slug>/` com `meta.json`, `pt.mdx`, `en.mdx` e arquivo de capa (`cover.webp`).
-2. O carregador em `src/content-loader` lê os arquivos do disco, extrai o frontmatter de cada `.mdx`, valida metadados e textos com Zod e valida os domínios permitidos de embed usando as regras de `src/domain`.
+2. O carregador em `src/content-loader` lê os arquivos do disco, extrai o frontmatter de cada `.mdx`, valida metadados e textos com Zod e valida os domínios permitidos de embed usando `src/domain/embed.ts`.
 3. Inconsistências de arquivo ausente, idioma faltando, esquema inválido, slug duplicado ou domínio de embed não permitido interrompem o build com `ContentError` em português informando arquivo e campo.
 4. A rota estática `src/app/project-assets/[slug]/[filename]/route.ts` gera e serve apenas as capas declaradas em `meta.json`, sem exigir cópia manual para `public/`.
-5. Os Server Components em `src/app/[locale]` recebem a lista já ordenada por data decrescente e renderizam o corpo MDX no servidor via `next-mdx-remote/rsc` com `remark-gfm` (`src/components/MdxContent.tsx`).
+5. Os Server Components em `src/app/[locale]` repassam os projetos ordenados por data decrescente para os componentes, renderizando o corpo MDX no servidor via `next-mdx-remote/rsc` com `remark-gfm` (`src/components/MdxContent.tsx`).
+6. A resolução de URLs (`resolveEmbedIframeSrc`, `resolveEmbedOpenUrl`, incluindo normalização de porta do Tableau Public) e a máquina de estados (`transitionEmbedStatus`: `idle`, `loading`, `ready`, `error`) ficam em `src/domain/embed.ts`.
+7. O componente `src/components/EmbedFrame.tsx` exibe apenas a capa e os botões (`Interagir` e `Abrir em nova aba`) antes do clique, montando o `<iframe>` apenas sob demanda, com `title` acessível, aviso para telas pequenas, indicador de carregamento, tratamento de timeout/erro com nova tentativa e `sandbox="allow-scripts"` para HTML local.
+
+## Segurança e cabeçalhos HTTP
+
+O arquivo `next.config.ts` aplica cabeçalhos de segurança (`X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`) e `Content-Security-Policy` restringindo `frame-ancestors 'self'` e `frame-src 'self' https://public.tableau.com https://*.streamlit.app`.
 
 ## Internacionalização, SEO e geração estática (SSG)
 
