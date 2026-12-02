@@ -37,7 +37,7 @@ test.describe("navigation, MDX project page, SEO, 404, and mobile layout", () =>
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Exemplo fictício");
     await expect(page.getByRole("heading", { level: 2, name: "Pergunta" })).toBeVisible();
     await expect(page.getByRole("heading", { level: 2, name: "Resultado" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Abrir visualização externa" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Abrir em nova aba" })).toBeVisible();
 
     await expect(page).toHaveTitle(/Exemplo fictício: análise de retenção de clientes/);
     await expect(page.locator('link[rel="alternate"][hreflang="pt"]')).toHaveAttribute(
